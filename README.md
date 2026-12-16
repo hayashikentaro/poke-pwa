@@ -16,7 +16,7 @@ Mac上のtmuxでCodex CLIやシェルを動かし、iPad・iPhoneのSafariとPok
 
 - MacのClientと一緒にホストを終了したい場合は、停止状態からClientで `localhost` を選ぶ。Clientが登録したジョブはウィンドウを閉じるか通常終了すると停止し、iPadも切断される。
 - iPadだけで使いたい場合は[手動起動](docs/operations.md#手動起動と停止)してからClientを開く。先に起動済みのホストはClient終了後も動く。
-- iPadまたはiPhoneでホーム画面のPokeを開く。タブの実体はMac上のtmux。新しいシェルは通常 `~/Projects` で始まる。作業先へ移動し、`codex` を実行する。補助キーのCodexは文字を入力するだけで、実行にはEnterが必要。
+- iPadまたはiPhoneでホーム画面のPokeを開く。タブの実体はMac上のtmux。新しいシェルは通常 `~/Projects` で始まる。作業先へ移動し、`codex` を実行する。補助キーの「Shift」を押してから「Tab」や矢印キーを押すと、Shiftとの組み合わせを1回送信する。
 
 **×でタブを閉じると全端末の一覧から消える。** シェルとその中の作業は残る。最後の1枚を閉じると新たなタブを割り当てる。Macの再起動やシェル終了後のプロセス復元はできない。
 
