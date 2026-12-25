@@ -7,10 +7,20 @@ Mac上のtmuxでCodex CLIやシェルを動かし、iPad・iPhoneのSafariとPok
 | 場所 | 管理範囲 |
 |---|---|
 | このリポジトリ `poke-pwa` | `server.py`、Safari用の `web/`、ホスト運用、通信仕様 |
-| [poke の feature/host-client](https://github.com/hayashikentaro/poke/tree/feature/host-client) | 同じホストに接続するmacOSアプリ。通常の配置は `~/Projects/poke-client` |
+| [poke の feature/host-client](https://github.com/hayashikentaro/poke/tree/feature/host-client) | このホストに接続するmacOSアプリ（`Poke Client`）。通常の配置は `~/Projects/poke-client` |
 | [poke の main](https://github.com/hayashikentaro/poke/tree/main) | ローカルPTYを使う従来のMac版。UIと素材の参照元 |
+| [poke-remote](https://github.com/hayashikentaro/poke-remote) | クライアント・サーバー・PWAを統合した新しい構成（新規開発先） |
 
 [セットアップと運用](docs/operations.md) · [通信仕様](docs/protocol.md) · [開発再開・検証](docs/resume.md)
+
+## Poke Client と一緒に使う
+
+1. このリポジトリ（`poke-pwa`）を `~/Projects/poke-pwa` に配置し、[セットアップと運用](docs/operations.md) に従って依存環境・証明書・`private/password.txt` を用意する。
+2. [poke の `feature/host-client` ブランチ](https://github.com/hayashikentaro/poke/tree/feature/host-client) から `Poke Client` をビルドまたは起動する。
+3. 初回の接続先設定:
+   - **同じMac（`localhost`）**: `~/Projects/poke-pwa` の `private/password.txt` を Client が自動で読む。ホストが停止していれば Client が起動し、通常終了時に停止する。
+   - **別Mac（Remote）**: ホストのDNS名またはIPv4・ポート（既定 `8843`）・CA証明書（`Poke.cer`）・`private/password.txt` のパスワードを指定する。
+4. iPad・iPhone からも同じLAN上の `https://<ホストIP>:8843` へアクセスし、同じパスワードでログインすればタブやキャラクター割り当てを共有できる。
 
 ## いつもの使い方
 
